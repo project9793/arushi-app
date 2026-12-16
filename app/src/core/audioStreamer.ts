@@ -78,17 +78,32 @@ export class AudioStreamer {
     if (!Ctor) throw new Error('Web Audio API is not available in this browser.');
 
     this.context = new Ctor({ latencyHint: 'interactive' });
-    if (this.context.state === 'suspended') await this.context.resume();
+    if (this.context.state === 'suspended') {
+      await this.context.resume().catch((error: unknown) => {
+        log.warn('Microphone AudioContext resume failed', describeError(error));
+      });
+    }
 
     this.sourceNode = this.context.createMediaStreamSource(stream);
     this.sink = this.context.createGain();
     this.sink.gain.value = 0;
     this.sink.connect(this.context.destination);
 
-    const useWorklet = typeof this.context.audioWorklet !== 'undefined' && 'AudioWorkletNode' in window;
+    const supportsWorklet =
+      typeof this.context.audioWorklet !== 'undefined' && 'AudioWorkletNode' in window;
 
-    if (useWorklet) {
-      await this.startWorklet();
+    let pipeline: 'audioworklet' | 'scriptprocessor' = 'scriptprocessor';
+
+    if (supportsWorklet) {
+      try {
+        await this.startWorklet();
+        pipeline = 'audioworklet';
+      } catch (error) {
+        // A failed worklet used to abort the whole start with a bare TypeError.
+        log.warn('AudioWorklet failed - falling back to ScriptProcessorNode', describeError(error));
+        this.teardownWorklet();
+        this.startScriptProcessor();
+      }
     } else {
       log.warn('AudioWorklet unavailable - falling back to ScriptProcessorNode');
       this.startScriptProcessor();
@@ -98,12 +113,24 @@ export class AudioStreamer {
     log.info('Microphone started', {
       inputSampleRate: this.context.sampleRate,
       outputSampleRate: this.targetRate,
-      pipeline: useWorklet ? 'audioworklet' : 'scriptprocessor',
+      pipeline,
     });
   }
 
+  private teardownWorklet(): void {
+    try {
+      this.workletNode?.port.close();
+      this.workletNode?.disconnect();
+    } catch (error) {
+      log.warn('Could not release the failed worklet node', describeError(error));
+    }
+    this.workletNode = null;
+  }
+
   private async startWorklet(): Promise<void> {
-    const context = this.context as AudioContext;
+    const context = this.context;
+    if (!context) throw new Error('Microphone AudioContext is missing.');
+
     const workletUrl = new URL(`${import.meta.env.BASE_URL}pcm-worklet.js`, window.location.href).href;
     await context.audioWorklet.addModule(workletUrl);
 
@@ -124,13 +151,18 @@ export class AudioStreamer {
       }
     };
 
-    this.sourceNode?.connect(node);
-    node.connect(this.sink as GainNode);
+    if (!this.sourceNode || !this.sink) throw new Error('Microphone graph is incomplete.');
+    this.sourceNode.connect(node);
+    node.connect(this.sink);
     this.workletNode = node;
   }
 
   private startScriptProcessor(): void {
-    const context = this.context as AudioContext;
+    const context = this.context;
+    if (!context || !this.sourceNode || !this.sink) {
+      throw new Error('Microphone graph is incomplete.');
+    }
+
     const node = context.createScriptProcessor(4096, 1, 1);
     const state = createResamplerState();
 
@@ -141,8 +173,8 @@ export class AudioStreamer {
       if (pcm.length > 0) this.accumulate(pcm);
     };
 
-    this.sourceNode?.connect(node);
-    node.connect(this.sink as GainNode);
+    this.sourceNode.connect(node);
+    node.connect(this.sink);
     this.scriptNode = node;
   }
 
