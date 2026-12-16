@@ -16,15 +16,15 @@ const TABS: Array<{ id: TabId; label: string; icon: string }> = [
 
 /** Deep navy bar with a cyan active tab and a floating cyan mic. */
 export function BottomNav({ active, onSelect, onCentrePress, listening }: BottomNavProps) {
-  const activeClass = 'text-[#22d3ee]';
-  const idleClass = 'text-[#8fb0c9]';
+  const activeClass = 'text-[#15803d]';
+  const idleClass = 'text-[#9a3412]/75';
 
   return (
     <nav
       className="shrink-0 px-3 pt-1"
       style={{ paddingBottom: 'max(10px, env(safe-area-inset-bottom))' }}
     >
-      <div className="relative mx-auto flex max-w-md items-end justify-between rounded-[26px] border border-[#22d3ee]/25 bg-[#0d2136] px-3 py-2 shadow-[0_16px_36px_-18px_rgba(0,0,0,0.95)]">
+      <div className="relative mx-auto flex max-w-md items-end justify-between rounded-[26px] border border-[#9a3412]/25 bg-[#fff7ed] px-3 py-2 shadow-[0_16px_36px_-18px_rgba(124,45,18,0.55)]">
         <button
           type="button"
           onClick={() => onSelect('home')}
@@ -79,8 +79,8 @@ export function BottomNav({ active, onSelect, onCentrePress, listening }: Bottom
           type="button"
           onClick={onCentrePress}
           aria-label={listening ? 'Stop listening' : 'Start listening'}
-          className={`absolute left-1/2 top-0 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-[#a5f3fc]/60 shadow-[0_0_28px_rgba(34,211,238,0.75)] transition ${
-            listening ? 'bg-gradient-to-br from-rose-500 to-pink-600' : 'bg-gradient-to-br from-cyan-300 to-cyan-600'
+          className={`absolute left-1/2 top-0 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-[#fed7aa] shadow-[0_0_28px_rgba(234,88,12,0.55)] transition ${
+            listening ? 'bg-gradient-to-br from-rose-500 to-pink-600' : 'bg-gradient-to-br from-orange-400 to-orange-600'
           }`}
         >
           {listening ? (
@@ -88,7 +88,7 @@ export function BottomNav({ active, onSelect, onCentrePress, listening }: Bottom
               <rect x="6" y="6" width="12" height="12" rx="2.5" />
             </svg>
           ) : (
-            <svg viewBox="0 0 24 24" className="h-6 w-6 fill-[#04212b]">
+            <svg viewBox="0 0 24 24" className="h-6 w-6 fill-white">
               <path d="M12 3a1 1 0 0 1 1 1v7a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1Z" />
               <path d="M7.05 6.34a1 1 0 0 1-.27 1.39 6 6 0 1 0 10.44 0 1 1 0 1 1 1.12-1.66 8 8 0 1 1-13.92 0 1 1 0 0 1 1.63.27Z" />
             </svg>

@@ -28,7 +28,7 @@ export function HomeScreen({ snapshot, avatarUrl, onMicPress, onSendText, onOpen
   return (
     <div className="flex min-h-full flex-col items-center px-4 pb-4 pt-3">
       <div className="card w-full max-w-md overflow-hidden p-4">
-        <div className="relative flex h-[215px] w-full items-center justify-center overflow-hidden rounded-[18px] bg-[radial-gradient(circle_at_50%_45%,rgba(14,165,233,0.4),rgba(4,13,23,0.92)_72%)]">
+        <div className="relative flex h-[215px] w-full items-center justify-center overflow-hidden rounded-[18px] bg-[radial-gradient(circle_at_50%_45%,#fed7aa,rgba(255,247,237,0.95)_72%)]">
           {avatarUrl ? (
             <img src={avatarUrl} alt="" className="absolute inset-0 h-full w-full object-cover object-top opacity-90" />
           ) : null}
@@ -40,7 +40,7 @@ export function HomeScreen({ snapshot, avatarUrl, onMicPress, onSendText, onOpen
             className={`relative z-10 grid h-[128px] w-[128px] place-items-center rounded-full border-2 transition ${
               busy
                 ? 'border-rose-300/70 bg-gradient-to-br from-rose-500 to-pink-600 shadow-[0_0_60px_rgba(244,63,94,0.8)]'
-                : 'border-[#a5f3fc]/70 bg-gradient-to-br from-cyan-300 to-cyan-600 shadow-[0_0_60px_rgba(34,211,238,0.8)]'
+                : 'border-[#fdba74] bg-gradient-to-br from-orange-400 to-orange-600 shadow-[0_0_60px_rgba(234,88,12,0.55)]'
             }`}
           >
             {snapshot.state === 'speaking' ? (
@@ -51,7 +51,7 @@ export function HomeScreen({ snapshot, avatarUrl, onMicPress, onSendText, onOpen
                 <span className="h-8 w-1 animate-pulse rounded bg-white" />
               </div>
             ) : (
-              <svg viewBox="0 0 24 24" className={`h-12 w-12 ${busy ? 'fill-white' : 'fill-[#04212b]'}`}>
+              <svg viewBox="0 0 24 24" className="h-12 w-12 fill-white">
                 <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" />
                 <path d="M6.5 11a5.5 5.5 0 0 0 11 0h1.5a7 7 0 0 1-6.25 6.95V21h-1.5v-3.05A7 7 0 0 1 5 11z" />
               </svg>
@@ -59,8 +59,8 @@ export function HomeScreen({ snapshot, avatarUrl, onMicPress, onSendText, onOpen
           </button>
         </div>
 
-        <h2 className="mt-4 text-center text-[26px] font-bold tracking-tight text-white">{STATUS_LABEL[snapshot.state]}</h2>
-        <p className="mt-1 text-center text-[13px] leading-relaxed text-white/70">
+        <h2 className="mt-4 text-center text-[26px] font-bold tracking-tight text-[#15803d]">{STATUS_LABEL[snapshot.state]}</h2>
+        <p className="mt-1 text-center text-[13px] leading-relaxed text-[#166534]">
           {snapshot.state === 'listening'
             ? 'Speak in Hindi, English or Hinglish'
             : snapshot.state === 'error'
@@ -69,18 +69,18 @@ export function HomeScreen({ snapshot, avatarUrl, onMicPress, onSendText, onOpen
         </p>
 
         {!avatarUrl ? (
-          <p className="mt-2 text-center text-[11px] text-white/45">
+          <p className="mt-2 text-center text-[11px] text-[#166534]/70">
             Add an avatar image in Settings to show a portrait here.
           </p>
         ) : null}
 
         <div className="mt-3 flex items-center justify-center gap-1.5">
-          <span className="h-3 w-1 rounded bg-[#22d3ee]" />
-          <span className="h-2 w-1 rounded bg-[#0891b2]" />
-          <span className="h-3 w-1 rounded bg-[#22d3ee]" />
-          <span className="h-2 w-1 rounded bg-[#0891b2]" />
-          <span className="h-3 w-1 rounded bg-[#22d3ee]" />
-          <span className="h-2 w-1 rounded bg-[#0891b2]" />
+          <span className="h-3 w-1 rounded bg-[#ea580c]" />
+          <span className="h-2 w-1 rounded bg-[#c2410c]" />
+          <span className="h-3 w-1 rounded bg-[#ea580c]" />
+          <span className="h-2 w-1 rounded bg-[#c2410c]" />
+          <span className="h-3 w-1 rounded bg-[#ea580c]" />
+          <span className="h-2 w-1 rounded bg-[#c2410c]" />
         </div>
       </div>
 
@@ -96,14 +96,14 @@ export function HomeScreen({ snapshot, avatarUrl, onMicPress, onSendText, onOpen
           }
         }}
       >
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#22d3ee]/15 text-[#a5f3fc]">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#fed7aa] text-[#9a3412]">
           <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
             <path d="M12 2l1.9 5.6L19.5 9l-4.3 3.6L16.6 19 12 15.8 7.4 19l1.4-6.4L4.5 9l5.6-1.4z" />
           </svg>
         </span>
         <input
           name="ask"
-          className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-white/45 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-[#166534]/70 focus:outline-none"
           placeholder="Ask me anything…"
           autoComplete="off"
         />
@@ -126,13 +126,13 @@ export function HomeScreen({ snapshot, avatarUrl, onMicPress, onSendText, onOpen
             onClick={onOpenChat}
             className="card flex flex-col items-center gap-1.5 px-2 py-3 text-center transition active:scale-[0.98]"
           >
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#22d3ee]/15 text-[#a5f3fc]">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#fed7aa] text-[#9a3412]">
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.9">
                 <path d={action.icon} />
               </svg>
             </span>
             <span className="text-xs font-bold text-white">{action.title}</span>
-            <span className="text-[10px] leading-tight text-white/50">{action.subtitle}</span>
+            <span className="text-[10px] leading-tight text-[#166534]/80">{action.subtitle}</span>
           </button>
         ))}
       </div>
