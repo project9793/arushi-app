@@ -56,16 +56,22 @@ jobs:
             mv "$HOME/.android/arushi.keystore" "$HOME/.android/debug.keystore"
             echo "Signing key restored from the release - signature stays the same."
           else
-            keytool -genkeypair -v \
-              -keystore "$HOME/.android/debug.keystore" \
-              -storepass android -keypass android \
-              -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 20000 \
-              -dname "CN=Arushi,O=Arushi,C=IN"
+            if [ ! -f "$HOME/.android/debug.keystore" ]; then
+              keytool -genkeypair -v \
+                -keystore "$HOME/.android/debug.keystore" \
+                -storepass android -keypass android \
+                -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 20000 \
+                -dname "CN=Arushi,O=Arushi,C=IN"
+              echo "New signing key created."
+            else
+              echo "Using the existing signing key - signature unchanged."
+            fi
             cp "$HOME/.android/debug.keystore" "$HOME/.android/arushi.keystore"
             gh release create signing-key "$HOME/.android/arushi.keystore" \
               --title "Arushi signing key" \
-              --notes "Kept here so every APK is signed with the same key." || true
-            echo "New signing key created and stored for future builds."
+              --notes "Kept here so every APK is signed with the same key." \
+              || gh release upload signing-key "$HOME/.android/arushi.keystore" --clobber
+            echo "Signing key stored for future builds."
           fi
           ls -l "$HOME/.android/debug.keystore"
 
