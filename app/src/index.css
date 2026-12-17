@@ -464,3 +464,73 @@ h2,
 }
 
 /* build trigger 1797465734 */
+
+/* ------------------- orange theme: koi bhi text halka/invisible na rahe */
+
+.text-white,
+.text-white\/45,
+.text-white\/50,
+.text-white\/55,
+.text-white\/60,
+.text-white\/70,
+.text-white\/75,
+.text-white\/80,
+.text-white\/85,
+.text-white\/90 {
+  color: #14532d !important;
+}
+
+.text-\[\#a5f3fc\],
+.text-\[\#e9d5ff\],
+.text-\[\#d8b4fe\],
+.text-\[\#7c3aed\],
+.text-\[\#6d28d9\],
+.text-cyan-200,
+.text-cyan-300,
+.text-\[\#22d3ee\] {
+  color: #9a3412 !important;
+}
+
+.text-\[\#166534\],
+.text-\[\#15803d\] {
+  color: #15803d !important;
+}
+
+.bg-\[\#22d3ee\]\/15,
+.bg-\[\#22d3ee\]\/20,
+.bg-\[\#8b5cf6\]\/15,
+.bg-\[\#8b5cf6\]\/25 {
+  background-color: #ffedd5 !important;
+}
+
+.border-\[\#22d3ee\]\/45,
+.border-\[\#22d3ee\]\/40,
+.border-\[\#a855f7\]\/30,
+.border-\[\#a855f7\]\/35 {
+  border-color: rgba(154, 52, 18, 0.35) !important;
+}
+
+/* buttons that were white-on-white */
+button.bg-white,
+.card button,
+.glass button {
+  color: #14532d;
+}
+
+/* bubble ke andar ka text hamesha safed */
+.bubble-out,
+.bubble-out * {
+  color: #ffffff !important;
+}
+
+/* inputs ka type kiya hua text */
+input,
+textarea,
+select {
+  color: #14532d !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(20, 83, 45, 0.55) !important;
+}
