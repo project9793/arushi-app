@@ -534,3 +534,50 @@ input::placeholder,
 textarea::placeholder {
   color: rgba(20, 83, 45, 0.55) !important;
 }
+
+/* ------- orange theme: halke violet/cyan text bhi gehra green ho jaye */
+
+.text-violet-50,
+.text-violet-100,
+.text-violet-100\/80,
+.text-violet-200,
+.text-violet-200\/25,
+.text-violet-200\/30,
+.text-violet-200\/40,
+.text-violet-200\/50,
+.text-violet-200\/60,
+.text-violet-300\/50,
+.text-violet-300\/60,
+.text-violet-300\/70,
+.text-cyan-200,
+.text-cyan-300 {
+  color: #14532d !important;
+}
+
+.text-emerald-300,
+.text-emerald-300\/80,
+.text-emerald-300\/90 {
+  color: #15803d !important;
+}
+
+/* inputs ke andar ka text aur dropdown hamesha gehra */
+select,
+option,
+input,
+textarea {
+  color: #14532d !important;
+  background-color: #fffbf5;
+}
+
+.label,
+p.label {
+  color: #15803d !important;
+  opacity: 1 !important;
+}
+
+/* jahan text bilkul halka lag raha ho */
+.text-\[\#14532d\]\/70,
+.text-\[\#166534\]\/70,
+.text-\[\#166534\]\/80 {
+  color: #14532d !important;
+}
