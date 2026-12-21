@@ -1,3 +1,5 @@
+import { memoryPrompt } from './memory';
+
 export type PersonaPreset = 'arushi' | 'professional' | 'mentor' | 'funny' | 'custom';
 export type LanguageMode = 'auto' | 'hindi' | 'english' | 'hinglish';
 export type ReplyLength = 'short' | 'balanced' | 'detailed';
