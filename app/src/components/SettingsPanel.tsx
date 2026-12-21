@@ -136,6 +136,11 @@ export function SettingsPanel({ onSaved }: { onSaved?: (settings: AppSettings) =
             placeholder="xai-..."
             onChange={(event) => patch({ xaiApiKey: event.target.value })}
           />
+          <p className="mt-1 text-[11px] text-violet-200/40">
+            {draft.xaiApiKey
+              ? `currently saved: ${draft.xaiApiKey.slice(0, 6)}...${draft.xaiApiKey.slice(-4)} (${draft.xaiApiKey.trim().length} characters)`
+              : 'no key saved yet'}
+          </p>
         </div>
       ) : null}
 

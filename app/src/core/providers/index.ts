@@ -24,7 +24,7 @@ export function createStreamingProvider(config: ProviderConfig): VoiceProvider |
 
   if (settings.provider === 'grok') {
     return new GrokRealtimeProvider({
-      apiKey: settings.xaiApiKey ?? '',
+      apiKey: (settings.xaiApiKey ?? '').trim(),
       voice: settings.grokVoice,
       instructions,
       events,
@@ -33,7 +33,7 @@ export function createStreamingProvider(config: ProviderConfig): VoiceProvider |
 
   if (settings.provider === 'sarvam') {
     return new SarvamPipelineProvider({
-      apiKey: settings.sarvamApiKey ?? '',
+      apiKey: (settings.sarvamApiKey ?? '').trim(),
       voice: settings.sarvamVoice,
       languageCode: settings.sarvamLanguage,
       instructions,
