@@ -124,6 +124,11 @@ const LENGTH_RULES: Record<ReplyLength, string> = {
 };
 
 export function buildSystemInstruction(settings: AppSettings): string {
+  const base = buildBaseInstruction(settings);
+  return `${base}${memoryPrompt()}`;
+}
+
+function buildBaseInstruction(settings: AppSettings): string {
   const persona =
     settings.preset === 'custom'
       ? settings.customPersona.trim() || PERSONA_PRESETS.arushi.text
