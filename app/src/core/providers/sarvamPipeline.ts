@@ -25,6 +25,36 @@ export interface SarvamOptions {
  * classic pipeline: buffer the microphone until the user stops talking, then
  * Saaras (speech to text) -> Sarvam chat -> Bulbul (text to speech) -> speaker.
  */
+/** bulbul:v3 ke valid speakers. Iske bahar ka koi naam 400 error deta hai. */
+const BULBUL_V3_SPEAKERS = [
+  'aditya', 'ritu', 'ashutosh', 'priya', 'neha', 'rahul',
+  'pooja', 'rohan', 'simran', 'kavya', 'amit', 'dev',
+] as const;
+
+const DEFAULT_BULBUL_SPEAKER = 'priya';
+
+/** Purane/duusre provider ke voice naam ko bulbul:v3 ke speaker me badalta hai. */
+function toBulbulSpeaker(voice: string | undefined): string {
+  const wanted = (voice ?? '').trim().toLowerCase();
+  if ((BULBUL_V3_SPEAKERS as readonly string[]).includes(wanted)) return wanted;
+
+  // Gemini ke voice naam -> Sarvam speaker
+  const map: Record<string, string> = {
+    aoede: 'priya',
+    kore: 'neha',
+    leda: 'simran',
+    zephyr: 'kavya',
+    puck: 'rahul',
+    charon: 'aditya',
+    fenrir: 'rohan',
+    orus: 'amit',
+    anushka: 'priya',
+    female: 'priya',
+    male: 'aditya',
+  };
+  return map[wanted] ?? DEFAULT_BULBUL_SPEAKER;
+}
+
 export class SarvamPipelineProvider implements VoiceProvider {
   readonly name = 'sarvam';
   readonly inputSampleRate = SAMPLE_RATE;
@@ -205,21 +235,36 @@ export class SarvamPipelineProvider implements VoiceProvider {
   }
 
   private async speak(text: string): Promise<void> {
-    const response = await fetch(TTS_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'api-subscription-key': this.options.apiKey,
-      },
-      body: JSON.stringify({
-        text: text.slice(0, 2400),
-        language_code: this.options.languageCode,
-        model: 'bulbul:v3',
-        speaker: this.options.voice,
-        speech_sample_rate: 24000,
-        output_audio_codec: 'wav',
-      }),
-    });
+    const request = (speaker: string) =>
+      fetch(TTS_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'api-subscription-key': this.options.apiKey,
+        },
+        body: JSON.stringify({
+          text: text.slice(0, 2400),
+          language_code: this.options.languageCode,
+          model: 'bulbul:v3',
+          speaker,
+          speech_sample_rate: 24000,
+          output_audio_codec: 'wav',
+        }),
+      });
+
+    const speaker = toBulbulSpeaker(this.options.voice);
+    let response = await request(speaker);
+
+    // Speaker support na ho to default speaker se ek baar dobara koshish karo.
+    if (!response.ok && response.status === 400) {
+      const firstBody = await response.text().catch(() => '');
+      if (/speaker/i.test(firstBody) && speaker !== DEFAULT_BULBUL_SPEAKER) {
+        log.warn('Speaker not supported, retrying with the default', { speaker });
+        response = await request(DEFAULT_BULBUL_SPEAKER);
+      } else {
+        throw new Error(`text-to-speech ${response.status}: ${firstBody.slice(0, 200)}`);
+      }
+    }
 
     if (!response.ok) {
       const body = await response.text().catch(() => '');
