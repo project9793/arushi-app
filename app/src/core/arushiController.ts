@@ -106,7 +106,7 @@ export class ArushiController {
   private buildEvents(): VoiceProviderEvents {
     return {
       onReady: (model) => {
-        this.update({ model });
+        this.update({ model, error: null });
         if (this.snapshot.state === 'connecting') this.setState('listening');
       },
       onAudio: (samples, sampleRate) => {
@@ -172,6 +172,9 @@ export class ArushiController {
     }
 
     this.starting = true;
+    // Purane session ka error naye start par hata do, warna app khulte hi
+    // wahi purana error card dikhta hai.
+    this.update({ error: null });
     this.setState('connecting');
     const settings = loadSettings();
     log.info(`Starting with provider: ${settings.provider}`);
