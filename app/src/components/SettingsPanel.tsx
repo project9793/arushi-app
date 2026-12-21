@@ -141,6 +141,30 @@ export function SettingsPanel({ onSaved }: { onSaved?: (settings: AppSettings) =
               ? `currently saved: ${draft.xaiApiKey.slice(0, 6)}...${draft.xaiApiKey.slice(-4)} (${draft.xaiApiKey.trim().length} characters)`
               : 'no key saved yet'}
           </p>
+          <button
+            type="button"
+            onClick={async () => {
+              setKeyCheck('checking...');
+              try {
+                const res = await fetch('https://api.x.ai/v1/models', {
+                  headers: { Authorization: `Bearer ${draft.xaiApiKey.trim()}` },
+                });
+                if (res.ok) setKeyCheck('key valid — xAI accepted it');
+                else {
+                  const body = await res.text().catch(() => '');
+                  setKeyCheck(`xAI ne inkaar kiya (${res.status}): ${body.slice(0, 120)}`);
+                }
+              } catch (error) {
+                setKeyCheck(`request fail: ${(error as Error).message}`);
+              }
+            }}
+            className="mt-2 rounded-xl border border-[#9a3412]/40 bg-[#ffedd5] px-3 py-1.5 text-[11px] font-bold text-[#9a3412]"
+          >
+            Key check karo
+          </button>
+          {keyCheck ? (
+            <p className="mt-1 text-[11px] font-semibold text-[#14532d]">{keyCheck}</p>
+          ) : null}
         </div>
       ) : null}
 
