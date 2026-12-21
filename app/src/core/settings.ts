@@ -26,7 +26,8 @@ export interface AppSettings {
 
 export const VOICES = ['Aoede', 'Kore', 'Leda', 'Puck', 'Charon', 'Fenrir', 'Orus', 'Zephyr'];
 export const GROK_VOICES = ['eve', 'ara'];
-export const SARVAM_VOICES = ['anushka', 'abhilash', 'manisha', 'vidya', 'arya', 'karun', 'hitesh', 'shubh', 'ritu', 'priya'];
+// Sirf wahi speakers jo bulbul:v3 support karta hai, warna TTS 400 deta hai.
+export const SARVAM_VOICES = ['priya', 'neha', 'ritu', 'pooja', 'simran', 'kavya', 'aditya', 'rahul', 'rohan', 'amit', 'dev', 'ashutosh'];
 export const SARVAM_LANGUAGES = ['hi-IN', 'en-IN', 'bn-IN', 'gu-IN', 'kn-IN', 'ml-IN', 'mr-IN', 'od-IN', 'pa-IN', 'ta-IN', 'te-IN'];
 
 export const PROVIDERS: Array<{ id: ProviderId; label: string; hint: string }> = [
@@ -46,7 +47,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   webSearch: true,
   voice: 'Aoede',
   grokVoice: 'eve',
-  sarvamVoice: 'anushka',
+  sarvamVoice: 'priya',
   sarvamLanguage: 'hi-IN',
   xaiApiKey: '',
   sarvamApiKey: '',
