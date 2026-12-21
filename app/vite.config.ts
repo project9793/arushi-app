@@ -12,7 +12,7 @@ export default defineConfig({
   base: process.env.VITE_BASE ?? '/',
   plugins: [react(), tailwindcss()],
   define: {
-    __APP_VERSION__: JSON.stringify(`${'1.1.0'} build ${BUILD_STAMP}`),
+    __APP_VERSION__: JSON.stringify(`${process.env.VITE_BUILD_NUMBER ?? 'dev'} | ${BUILD_STAMP}`),
   },
   server: {
     host: true,

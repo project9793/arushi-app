@@ -78,6 +78,7 @@ jobs:
       - name: Generate the Android project
         env:
           VERSION_CODE: ${{ github.run_number }}
+          VITE_BUILD_NUMBER: ${{ github.run_number }}
         run: bash scripts/prepare-android.sh
 
       - name: Build debug APK
