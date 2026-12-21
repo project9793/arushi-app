@@ -21,6 +21,13 @@ import { getStoredApiKey, maskApiKey, setStoredApiKey } from '../core/apiKeyStor
 
 const FIELD =
   'w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-xs text-violet-50 placeholder:text-violet-200/25 focus:border-violet-400/60 focus:outline-none';
+const MODEL_LABELS: Record<string, string> = {
+  'gemini-3.8-live': 'Gemini 3.8 Live (newest)',
+  'gemini-3.1-flash-live-preview': 'Gemini 3.1 Flash Live',
+  'gemini-2.5-flash-native-audio-preview-12-2025': 'Gemini 2.5 Native Audio',
+  'gemini-2.5-flash-native-audio-latest': 'Gemini 2.5 Native Audio (latest)',
+};
+
 const LABEL = 'mb-1 block text-[11px] font-semibold uppercase tracking-wide text-violet-200/60';
 
 /**
