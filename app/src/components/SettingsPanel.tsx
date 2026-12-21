@@ -106,7 +106,7 @@ export function SettingsPanel({ onSaved }: { onSaved?: (settings: AppSettings) =
               placeholder="gemini-3.8-live"
               onChange={(event) => patch({ modelOverride: event.target.value })}
             />
-            <p className="mt-1 text-[11px] text-violet-200/40">leave empty to use the default</p>
+            
           </div>
         </div>
       ) : null}
