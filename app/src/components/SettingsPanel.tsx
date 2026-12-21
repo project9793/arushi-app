@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DEFAULT_MODEL, FALLBACK_MODELS } from '../config/geminiConfig';
 import {
   DEFAULT_SETTINGS,
   GROK_VOICES,
@@ -99,14 +100,18 @@ export function SettingsPanel({ onSaved }: { onSaved?: (settings: AppSettings) =
             <label className={LABEL} htmlFor="model">
               Model name
             </label>
-            <input
+            <select
               id="model"
               className={FIELD}
-              value={draft.modelOverride}
-              placeholder="gemini-3.8-live"
+              value={draft.modelOverride || DEFAULT_MODEL}
               onChange={(event) => patch({ modelOverride: event.target.value })}
-            />
-            
+            >
+              {FALLBACK_MODELS.map((model) => (
+                <option key={model} value={model}>
+                  {MODEL_LABELS[model] ?? model}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
       ) : null}
