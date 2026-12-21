@@ -49,6 +49,10 @@ export function SettingsScreen({ snapshot, onSpeakerTest, onClearTranscript }: S
 
       <SettingsPanel />
 
+      <p className="mt-4 text-center text-[12px] font-bold text-[#15803d]">
+        Version {typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : 'dev'}
+      </p>
+
       <div className="mt-4">
         <DiagnosticsPanel snapshot={snapshot} onSpeakerTest={onSpeakerTest} onClearTranscript={onClearTranscript} />
       </div>

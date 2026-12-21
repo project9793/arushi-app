@@ -8,7 +8,7 @@ const STT_URL = 'https://api.sarvam.ai/speech-to-text';
 const CHAT_URL = 'https://api.sarvam.ai/v1/chat/completions';
 const TTS_URL = 'https://api.sarvam.ai/text-to-speech';
 const SAMPLE_RATE = 16000;
-const SILENCE_MS = 900;
+const SILENCE_MS = 550;
 const SPEECH_RMS = 0.02;
 const MAX_TURN_MS = 25000;
 
