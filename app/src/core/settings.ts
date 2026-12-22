@@ -115,10 +115,10 @@ export function resetSettings(): AppSettings {
 }
 
 const LANGUAGE_RULES: Record<LanguageMode, string> = {
-  auto: `Detect the language of the user's speech and reply in the same language, automatically. Never ask the user to pick a language. Hindi to Hindi, English to English, Hinglish to natural Hinglish with the same mix. If the user switches language, switch with them.`,
-  hindi: `Always reply in natural spoken Hindi, even if the user speaks English. Keep everyday English words that Indians normally use in Hindi speech.`,
-  english: `Always reply in clear spoken English, even if the user speaks Hindi.`,
-  hinglish: `Always reply in natural Hinglish: Hindi sentence structure with everyday English words mixed in, the way people actually talk in north India.`,
+  auto: `Reply in the language the user actually speaks. Hindi speech gets Hindi in Devanagari script, English gets English, Hinglish gets natural Hinglish in Roman letters. If the speech recognition text looks garbled or looks like a language the user does not speak, fall back to Hindi in Devanagari rather than switching to Gujarati or another language. Never ask the user to pick a language.`,
+  hindi: `ALWAYS reply in Hindi written in Devanagari script — every single reply, no exceptions. Even if the user speaks English, even if the speech recognition gives you English or Gujarati text, your reply must be Hindi in Devanagari. Never answer in English. Never answer in Gujarati or any other language. Keep everyday English words that Indians normally use in Hindi speech (like phone, time, okay), but the sentence itself stays Hindi.`,
+  english: `Always reply in clear spoken English, even if the user speaks Hindi. Never reply in Hindi, Gujarati or any other language.`,
+  hinglish: `Always reply in natural Hinglish in Roman letters: Hindi sentence structure with everyday English words mixed in, the way people actually talk in north India. Never switch to pure English or Gujarati.`,
 };
 
 const LENGTH_RULES: Record<ReplyLength, string> = {
