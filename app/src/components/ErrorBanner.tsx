@@ -43,22 +43,22 @@ export function ErrorBanner({ message, onDismiss }: ErrorBannerProps) {
   return (
     <div
       role="alert"
-      className="w-full max-w-md rounded-2xl border border-rose-400/40 bg-rose-500/15 px-4 py-3 text-left"
+      className="w-full max-w-md rounded-2xl border border-[#b91c1c]/40 bg-[#fee2e2] px-4 py-3 text-left"
     >
       <div className="flex items-start justify-between gap-3">
-        <p className="text-[13px] font-semibold leading-relaxed text-rose-50">{headline}</p>
+        <p className="text-[13px] font-semibold leading-relaxed text-[#7f1d1d]">{headline}</p>
         <button
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss"
-          className="shrink-0 rounded-full border border-white/20 px-2 py-0.5 text-[11px] font-bold text-rose-100"
+          className="shrink-0 rounded-full border border-white/20 px-2 py-0.5 text-[11px] font-bold text-[#7f1d1d]"
         >
           ✕
         </button>
       </div>
 
       {detail ? (
-        <p className="mt-2 max-h-20 overflow-y-auto break-words text-[11px] leading-relaxed text-rose-100/70">
+        <p className="mt-2 max-h-20 overflow-y-auto break-words text-[11px] leading-relaxed text-[#7f1d1d]/70">
           {detail}
         </p>
       ) : null}

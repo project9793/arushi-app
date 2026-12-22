@@ -90,9 +90,25 @@ export class ArushiLiveSession {
         return model;
       } catch (error) {
         const detail = describeError(error);
-        errors.push(`${model}: ${detail}${this.closeSuffix()}`);
         log.warn(`Live connect failed for ${model}: ${detail}${this.closeSuffix()}`);
         this.session = null;
+
+        // Kuch models transcription fields ke saath setup reject karte hain.
+        // Aise me bina transcription ke ek baar aur koshish karo, taaki aawaz
+        // kam se kam chale.
+        try {
+          log.info(`Retrying ${model} without transcription`);
+          await this.openSession(model, false);
+          this.activeModel = model;
+          this.reconnectAttempts = 0;
+          this.options.handlers.onReady(model);
+          return model;
+        } catch (retryError) {
+          const retryDetail = describeError(retryError);
+          errors.push(`${model}: ${detail} / ${retryDetail}${this.closeSuffix()}`);
+          log.warn(`Live connect failed for ${model} even without transcription: ${retryDetail}`);
+          this.session = null;
+        }
       }
     }
 
@@ -101,8 +117,12 @@ export class ArushiLiveSession {
     throw new Error(message);
   }
 
-  private async openSession(model: string): Promise<void> {
+  private async openSession(model: string, withTranscription = true): Promise<void> {
     const config = buildLiveConfig();
+    if (!withTranscription) {
+      delete (config as Record<string, unknown>).inputAudioTranscription;
+      delete (config as Record<string, unknown>).outputAudioTranscription;
+    }
     if (this.resumptionHandle) {
       config.sessionResumption = { handle: this.resumptionHandle };
     }
