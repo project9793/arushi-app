@@ -237,18 +237,35 @@ export class ArushiController {
     else this.stop();
   }
 
-  /** Typed message from the ask bar or the chat screen. */
+  /** Typed message: pehle chat me dikhao, phir bhejo. */
   sendText(text: string): void {
     const trimmed = text.trim();
     if (!trimmed) return;
 
+    this.pushTranscript('user', trimmed, true);
+
     if (!this.provider) {
-      this.fail('Start the assistant first — tap the mic once, then type.');
+      this.pushTranscript(
+        'arushi',
+        'Abhi connection nahi bana. Mic dabakar ek baar connect karo — phir main isi sawaal ka jawab dungi.',
+        true,
+      );
       return;
     }
 
-    this.pushTranscript('user', trimmed, true);
     this.provider.sendText?.(trimmed);
+  }
+
+  /** Sirf chat me dikhao (bhejna baad me hoga). */
+  showUserMessage(text: string): void {
+    const trimmed = text.trim();
+    if (trimmed) this.pushTranscript('user', trimmed, true);
+  }
+
+  /** Session judne ke baad pending sawaal bhejo, bina dobara chat me likhe. */
+  deliverText(text: string): void {
+    const trimmed = text.trim();
+    if (trimmed) this.provider?.sendText?.(trimmed);
   }
 
   private teardown(): void {

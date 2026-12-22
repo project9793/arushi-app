@@ -61,6 +61,8 @@ export default function App() {
       return;
     }
 
+    // Sawaal turant chat me dikhao, taaki kuch bhi gum na ho.
+    arushiController.showUserMessage(trimmed);
     pendingSend.current = trimmed;
     void toggle();
   };
@@ -69,7 +71,7 @@ export default function App() {
     if (snapshot.state === 'listening' && pendingSend.current) {
       const text = pendingSend.current;
       pendingSend.current = null;
-      arushiController.sendText(text);
+      arushiController.deliverText(text);
     }
     if (snapshot.state === 'error') pendingSend.current = null;
   }, [snapshot.state]);
