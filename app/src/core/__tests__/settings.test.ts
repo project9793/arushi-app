@@ -63,7 +63,7 @@ describe('buildSystemInstruction', () => {
   });
 
   it('applies the chosen language mode', () => {
-    expect(buildSystemInstruction({ ...DEFAULT_SETTINGS, language: 'hindi' })).toContain('Always reply in natural spoken Hindi');
+    expect(buildSystemInstruction({ ...DEFAULT_SETTINGS, language: 'hindi' })).toContain('ALWAYS reply in Hindi written in Devanagari script');
     expect(buildSystemInstruction({ ...DEFAULT_SETTINGS, language: 'english' })).toContain('Always reply in clear spoken English');
     expect(buildSystemInstruction({ ...DEFAULT_SETTINGS, language: 'auto' })).toContain('Detect the language');
   });
