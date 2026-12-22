@@ -41,6 +41,10 @@ export function buildLiveConfig(): LiveConnectConfig {
 
   return {
     responseModalities: [Modality.AUDIO],
+    // Dono taraf ki baatein text me bhi chahiye, warna chat aur history me
+    // sirf user ki lines aati hain aur jawab sirf aawaz me reh jata hai.
+    inputAudioTranscription: {},
+    outputAudioTranscription: {},
     systemInstruction: { parts: [{ text: buildSystemInstruction(settings) }] },
     speechConfig: {
       voiceConfig: { prebuiltVoiceConfig: { voiceName: settings.voice } },
