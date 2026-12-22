@@ -34,7 +34,6 @@ export const SARVAM_LANGUAGES = ['hi-IN', 'en-IN', 'bn-IN', 'gu-IN', 'kn-IN', 'm
 
 export const PROVIDERS: Array<{ id: ProviderId; label: string; hint: string }> = [
   { id: 'gemini', label: 'Gemini Live', hint: 'Real-time speech to speech, with search and device actions. Key from aistudio.google.com' },
-  { id: 'grok', label: 'Grok Realtime', hint: 'Real-time speech to speech. Key from console.x.ai' },
   { id: 'sarvam', label: 'Sarvam AI', hint: 'Listen, transcribe, think, speak. Key from dashboard.sarvam.ai' },
 ];
 
@@ -89,7 +88,10 @@ export function loadSettings(): AppSettings {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return { ...DEFAULT_SETTINGS };
     const parsed = JSON.parse(raw) as Partial<AppSettings>;
-    return { ...DEFAULT_SETTINGS, ...parsed };
+    const merged = { ...DEFAULT_SETTINGS, ...parsed };
+    // Grok hata diya gaya hai; purani setting usi par atki ho to Gemini par le aao.
+    if ((merged.provider as string) === 'grok') merged.provider = 'gemini';
+    return merged;
   } catch {
     return { ...DEFAULT_SETTINGS };
   }

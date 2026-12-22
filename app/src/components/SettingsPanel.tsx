@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { DEFAULT_MODEL, FALLBACK_MODELS } from '../config/geminiConfig';
 import {
   DEFAULT_SETTINGS,
-  GROK_VOICES,
   PERSONA_PRESETS,
   PROVIDERS,
   SARVAM_LANGUAGES,
@@ -124,48 +123,6 @@ export function SettingsPanel({ onSaved }: { onSaved?: (settings: AppSettings) =
         </div>
       ) : null}
 
-      {draft.provider === 'grok' ? (
-        <div className="mt-3">
-          <label className={LABEL} htmlFor="xai-key">
-            xAI API key
-          </label>
-          <input
-            id="xai-key"
-            type="password"
-            className={FIELD}
-            value={draft.xaiApiKey}
-            placeholder="xai-..."
-            onChange={(event) => patch({ xaiApiKey: event.target.value })}
-          />
-          <p className="mt-1 text-[11px] text-violet-200/40">
-            {draft.xaiApiKey
-              ? `currently saved: ${draft.xaiApiKey.slice(0, 6)}...${draft.xaiApiKey.slice(-4)} (${draft.xaiApiKey.trim().length} characters)`
-              : 'no key saved yet'}
-          </p>
-          <button
-            type="button"
-            onClick={async () => {
-              setKeyCheck('checking...');
-              try {
-                const res = await fetch('https://api.x.ai/v1/models', {
-                  headers: { Authorization: `Bearer ${draft.xaiApiKey.trim()}` },
-                });
-                if (res.ok) setKeyCheck('key valid — xAI accepted it');
-                else {
-                  const body = await res.text().catch(() => '');
-                  setKeyCheck(`xAI ne inkaar kiya (${res.status}): ${body.slice(0, 120)}`);
-                }
-              } catch (error) {
-                setKeyCheck(`request fail: ${(error as Error).message}`);
-              }
-            }}
-            className="mt-2 rounded-xl border border-[#9a3412]/40 bg-[#ffedd5] px-3 py-1.5 text-[11px] font-bold text-[#9a3412]"
-          >
-            Key check karo
-          </button>
-          {keyCheck ? (
-            <p className="mt-1 text-[11px] font-semibold text-[#14532d]">{keyCheck}</p>
-          ) : null}
         </div>
       ) : null}
 
@@ -256,20 +213,6 @@ export function SettingsPanel({ onSaved }: { onSaved?: (settings: AppSettings) =
           {draft.provider === 'gemini' ? (
             <select id="voice" className={FIELD} value={draft.voice} onChange={(event) => patch({ voice: event.target.value })}>
               {VOICES.map((voice) => (
-                <option key={voice} value={voice}>
-                  {voice}
-                </option>
-              ))}
-            </select>
-          ) : null}
-          {draft.provider === 'grok' ? (
-            <select
-              id="voice"
-              className={FIELD}
-              value={draft.grokVoice}
-              onChange={(event) => patch({ grokVoice: event.target.value })}
-            >
-              {GROK_VOICES.map((voice) => (
                 <option key={voice} value={voice}>
                   {voice}
                 </option>
