@@ -123,9 +123,6 @@ export function SettingsPanel({ onSaved }: { onSaved?: (settings: AppSettings) =
         </div>
       ) : null}
 
-        </div>
-      ) : null}
-
       {draft.provider === 'sarvam' ? (
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
