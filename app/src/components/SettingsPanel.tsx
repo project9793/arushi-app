@@ -37,7 +37,6 @@ export function SettingsPanel({ onSaved }: { onSaved?: (settings: AppSettings) =
   const [draft, setDraft] = useState<AppSettings>(() => loadSettings());
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [geminiKey, setGeminiKey] = useState<string>(() => getStoredApiKey() ?? '');
-  const [keyCheck, setKeyCheck] = useState<string>('');
 
   const patch = (changes: Partial<AppSettings>) => setDraft((current) => ({ ...current, ...changes }));
 
