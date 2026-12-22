@@ -79,7 +79,7 @@ export function BottomNav({ active, onSelect, onCentrePress, listening }: Bottom
           type="button"
           onClick={onCentrePress}
           aria-label={listening ? 'Stop listening' : 'Start listening'}
-          className={`absolute left-1/2 top-0 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-[#fed7aa] shadow-[0_0_28px_rgba(234,88,12,0.55)] transition ${
+          className={`absolute left-1/2 top-0 grid h-14 w-14 -translate-x-1/2 -translate-y-[38%] place-items-center rounded-full border-2 border-[#fed7aa] shadow-[0_0_28px_rgba(234,88,12,0.55)] transition ${
             listening ? 'bg-gradient-to-br from-rose-500 to-pink-600' : 'bg-gradient-to-br from-orange-400 to-orange-600'
           }`}
         >

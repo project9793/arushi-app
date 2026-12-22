@@ -27,7 +27,7 @@ export function HomeScreen({ snapshot, avatarUrl, onMicPress, onSendText, onOpen
   const busy = snapshot.state === 'connecting' || snapshot.state === 'listening' || snapshot.state === 'speaking';
 
   return (
-    <div className="flex min-h-full flex-col items-center px-4 pb-4 pt-3">
+    <div className="flex min-h-full flex-col items-center px-4 pb-0 pt-3">
       <div className="card w-full max-w-md overflow-hidden p-4">
         <div className="relative flex h-[215px] w-full items-center justify-center overflow-hidden rounded-[18px] bg-[radial-gradient(circle_at_50%_45%,#fed7aa,rgba(255,247,237,0.95)_72%)]">
           {avatarUrl ? (
