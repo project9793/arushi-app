@@ -1,4 +1,5 @@
 import type { ArushiSnapshot } from '../core/types';
+import { loadSettings } from '../core/settings';
 
 interface HomeScreenProps {
   snapshot: ArushiSnapshot;
@@ -67,6 +68,17 @@ export function HomeScreen({ snapshot, avatarUrl, onMicPress, onSendText, onOpen
               ? snapshot.error ?? 'Something went wrong'
               : 'Your voice assistant is ready'}
         </p>
+
+        {(() => {
+          const chosen = loadSettings().modelOverride?.trim();
+          const running = snapshot.model?.trim();
+          if (!chosen || !running || chosen === running) return null;
+          return (
+            <p className="mt-2 rounded-xl border border-[#9a3412]/40 bg-[#ffedd5] px-3 py-2 text-center text-[12px] font-bold leading-snug text-[#9a3412]">
+              Aapne {chosen} chuna tha, par yah key us model par nahi chal rahi — abhi {running} chal raha hai.
+            </p>
+          );
+        })()}
 
         {!avatarUrl ? (
           <p className="mt-2 text-center text-[11px] text-[#166534]/70">
