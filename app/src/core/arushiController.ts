@@ -210,9 +210,17 @@ export class ArushiController {
         onError: (error) => this.fail('Microphone error', error),
       });
 
-      await this.streamer.requestMicrophone();
+      // Streamer ko local variable me rakho: connect ke dauraan session
+      // reset ho jaye to this.streamer null ho sakta hai, aur tab
+      // "reading 'start'" wala error aata tha.
+      const streamer = this.streamer;
+      await streamer.requestMicrophone();
       await provider.connect();
-      await this.streamer.start();
+      if (this.streamer !== streamer) {
+        log.warn('Session changed while connecting - not starting the microphone');
+        return;
+      }
+      await streamer.start();
 
       this.setState('listening');
       log.info(`Session live (${provider.name})`);
